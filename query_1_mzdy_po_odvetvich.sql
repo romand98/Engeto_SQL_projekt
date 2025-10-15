@@ -1,21 +1,31 @@
--- Otázka 1: Rostou v průběhu let mzdy ve všech odvětvích, nebo v některých klesají?
--- Výpočet počtu poklesů mezd v jednotlivých odvětvích
+-- ========================================
+-- OTÁZKA 1: Vývoj mezd v jednotlivých odvětvích
+-- Autor: Roman Ďuriš
+-- ========================================
+-- Cíl: Zjistit, kolikrát mzdy v daném odvětví klesly oproti předchozímu roku
+-- Metoda: Porovnání meziročních hodnot pomocí window funkce LAG
 
-SELECT 
-    industry_branch,
-    COUNT(*) FILTER (WHERE avg_payroll_current < avg_payroll_previous) AS drops
-FROM (
+-- Výpočet meziročních změn v mzdách
+WITH mezdy_s_predchozim_rokem AS (
     SELECT 
-        industry_branch,
-        payroll_year,
-        value_payroll AS avg_payroll_current,
-        LAG(value_payroll) 
-        OVER (PARTITION BY industry_branch ORDER BY payroll_year) 
-        AS avg_payroll_previous
+        industry_branch AS odvetvi,
+        payroll_year AS rok,
+        value_payroll AS mzda_aktualni,
+        -- Získání mzdy z předchozího roku pro každé odvětví
+        LAG(value_payroll) OVER (
+            PARTITION BY industry_branch 
+            ORDER BY payroll_year
+        ) AS mzda_predchozi
     FROM t_roman_duris_project_sql_primary_final  
+    WHERE industry_branch IS NOT NULL
     GROUP BY industry_branch, payroll_year, value_payroll
-) AS subquery
-WHERE avg_payroll_previous IS NOT NULL
-AND industry_branch IS NOT NULL 
-GROUP BY industry_branch
-ORDER BY drops DESC;
+)
+-- Spočítání poklesů pro každé odvětví
+SELECT 
+    odvetvi AS industry_branch,
+    -- Počet let, kdy byla mzda nižší než předchozí rok
+    COUNT(*) FILTER (WHERE mzda_aktualni < mzda_predchozi) AS drops
+FROM mezdy_s_predchozim_rokem
+WHERE mzda_predchozi IS NOT NULL  -- První rok nemá předchůdce
+GROUP BY odvetvi
+ORDER BY drops DESC, odvetvi;

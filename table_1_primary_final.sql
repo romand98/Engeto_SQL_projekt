@@ -1,4 +1,4 @@
--- Vytvoření primární tabulky pro projekt Roman Duris
+-- Vytvoření primární tabulky pro projekt Roman Ďuriš
 -- Obsahuje průměrné mzdy, ceny potravin a HDP pro ČR (2006-2018)
 
 CREATE TABLE t_roman_duris_project_SQL_primary_final AS

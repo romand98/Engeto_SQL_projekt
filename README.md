@@ -1,6 +1,6 @@
 # SQL Projekt: Analýza mezd a cen potravin v České republice
 
-**Autor:** Roman Duris  
+**Autor:** Roman Ďuriš  
 **Databáze:** PostgreSQL  
 **Období zpracování:** Říjen 2025
 

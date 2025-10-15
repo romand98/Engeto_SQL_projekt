@@ -1,4 +1,4 @@
--- Vytvoření sekundární tabulky pro projekt Roman Duris
+-- Vytvoření sekundární tabulky pro projekt Roman Ďuriš
 -- Obsahuje makroekonomické ukazatele pro evropské státy (2006-2018)
 
 CREATE TABLE t_roman_duris_project_SQL_secondary_final AS
