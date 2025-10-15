@@ -73,7 +73,7 @@ V období 2006-2018 jsem identifikoval výrazné rozdíly ve stabilitě mzdovéh
 **Odvětví se středním rizikem (2 poklesy):**
 - Realitní činnosti
 - Technické a vědecké profese
-- Hotelnictví a gastronomie
+- Ubytování a gastronomie
 - Státní správa
 
 **Stabilní růst (0 poklesů):**
