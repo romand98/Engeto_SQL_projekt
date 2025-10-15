@@ -135,11 +135,11 @@ Porovnání meziročních růstů průměrných cen potravin a průměrných mez
 
 **Kritické roky:**
 
-| Rok | Δ ceny | Δ mzdy | Rozdíl | Status |
-|-----|--------|--------|--------|--------|
-| 2013 | +5,10% | -0,13% | +5,23 pp | ⚠️ Nejvyšší rozdíl |
-| 2009 | -6,41% | +3,37% | -9,78 pp | ✅ Nejpříznivější |
-| 2012 | +6,73% | +2,50% | +4,23 pp | ⚠️ |
+| Rok | Δ ceny | Δ mzdy | Rozdíl | Postavení |
+|-----|--------|--------|--------|-----------|
+| 2013 | +5,10% | -0,13% | +5,23 pp | Nejvyšší rozdíl |
+| 2009 | -6,41% | +3,37% | -9,78 pp | Nejpříznivější |
+| 2012 | +6,73% | +2,50% | +4,23 pp | Vyšší rozdíl |
 
 **Závěr analýzy:**  
 Hypotéza o existenci roku s rozdílem >10 pp nebyla potvrzena. Maximální zaznamenaný rozdíl byl 5,23 pp v roce 2013, kdy mzdy stagnovaly při mírném růstu cen. Rok 2009 naopak ukazuje příznivý efekt deflace při zachování mzdového růstu.
